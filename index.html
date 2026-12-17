@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f6fc"><title>CRUSH-AI at ASPLOS 2027</title><meta name="description" content="Organizers for CRUSH-AI, the workshop on Cross-Layer Resource Utilization in Scalable Heterogeneous AI Infrastructure at ASPLOS 2027.">
+<link rel="icon" href="assets/crush-ai-icon.png" type="image/png"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script><link rel="stylesheet" href="assets/masthead.css"><link rel="stylesheet" href="assets/workshop.css"><link rel="stylesheet" href="assets/floorplan.css"><script defer src="assets/workshop.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell header-layout"><a class="brand" href="./index.html" aria-label="CRUSH-AI home"><img src="assets/crush-ai-mark.webp" alt="" width="50" height="42"><span>CRUSH<span class="brand-suffix">-AI</span></span></a>
+ <button class="menu-button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+ <nav id="primary-nav" aria-label="Main navigation"><div class="nav-links"><a href="#about">About</a><a href="#cfp">Call for Papers</a><a href="#topics">Topics</a><a href="#important-dates">Dates</a><a href="#program">Schedule</a><a href="#organizers">Organizers</a><a href="#contact">Contact</a></div><div class="nav-actions"><a class="button primary" href="https://hotcrp.com/" target="_blank" rel="noopener noreferrer" aria-describedby="hotcrp-status">Submit via HotCRP (TBD)</a><a class="host-link" href="https://www.asplos-conference.org/asplos2027/"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c4.6 4.8 4.6 12.4 0 17.2-4.6-4.8-4.6-12.4 0-17.2Z"/></svg>ASPLOS 2027</a></div></nav></div></header><main id="main"><section class="conference-hero banner-royal" data-grid-style="asymmetric" aria-labelledby="title"><div class="shell conference-hero-inner"><div class="conference-intro"><h1 id="title" class="workshop-logo"><img src="assets/crush-ai-workshop-logo.webp" width="1500" height="299" alt="CRUSH-AI — ASPLOS 2027 Workshop"></h1>
+ <p class="hero-full"><span class="sr-only">Cross-Layer Resource Utilization in Scalable Heterogeneous AI Infrastructure</span><span aria-hidden="true"><strong>C</strong>ross-Layer <strong>R</strong>esource <strong>U</strong>tilization in <strong>S</strong>calable <strong>H</strong>eterogeneous <strong>AI</strong> Infrastructure</span></p>
+ <div class="hero-meta"><span><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 9.9c0 5.3-7.2 11-7.2 11s-7.2-5.7-7.2-11a7.2 7.2 0 1 1 14.4 0Z"/><circle cx="12" cy="9.7" r="2.4"/></svg>Heraklion, Crete, Greece</span><i aria-hidden="true"></i><span><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 6.6v5.6l3.6 2"/></svg>Half-day workshop</span></div>
+ <div class="hero-actions"><a class="button primary" href="#cfp">Call for papers</a><a class="button secondary" href="#important-dates">Important dates</a></div></div><aside class="workshop-clocks" aria-label="Workshop countdowns"><div class="countdown-panel">
+<section class="clock" data-target="2027-01-29T23:59:00-12:00">
+  <h2>Paper Submission Deadline</h2>
+  <div class="clock-units" role="timer" aria-label="Time until the paper submission deadline"><div><b>–</b><span>Days</span></div><div><b>–</b><span>Hours</span></div><div><b>–</b><span>Minutes</span></div><div><b>–</b><span>Seconds</span></div></div></section>
+<section class="clock" data-target="2027-04-11T00:00:00+03:00">
+  <h2>ASPLOS Workshop Days Begin</h2>
+  <div class="clock-units" role="timer" aria-label="Time until the ASPLOS workshop days begin in Heraklion"><div><b>–</b><span>Days</span></div><div><b>–</b><span>Hours</span></div><div><b>–</b><span>Minutes</span></div><div><b>–</b><span>Seconds</span></div></div></section></div></aside></div></section><div class="workshop" id="workshop">
+<section class="work-section" id="about">
+  <h2>About the Workshop</h2>
+  <p>CRUSH-AI is a workshop on cross-layer resource utilization in scalable heterogeneous AI infrastructure, where compute, memory, interconnect, storage, and power resources must be coordinated to deliver useful end-to-end performance. Modern AI systems integrate CPUs, GPUs, NPUs, DPUs, emerging accelerators, hierarchical memory, interconnect fabrics, and storage systems; however, provisioned capacity does not necessarily translate into effective utilization. Resource imbalance, fragmentation, contention, pipeline stalls, synchronization overheads, and inefficient data movement can limit performance, energy efficiency, cost efficiency, and scalability. These challenges are becoming increasingly important for large-scale training and inference, mixture-of-experts, multimodal, retrieval-augmented, and agentic AI workloads, motivating hardware methods, software methods, and HW/SW co-design that coordinate resource allocation, scheduling, and data movement across system layers.</p>
+  <p>The workshop will bring together researchers and practitioners from architecture, systems, compilers, networking, storage, and machine learning, across academia and industry. The goal is to provide a forum for presenting new ideas, practical experiences, and cross-layer solutions for measuring, understanding, and improving resource utilization across multi-accelerator servers, rack-scale platforms, clusters, and datacenters.</p>
+  <aside class="paper-award" id="best-paper-award" aria-labelledby="award-heading">
+    <svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m10 17-3 12 6-3 3 4 2-11m-2 0 3 11 3-4 5 2-4-12"/><circle cx="16" cy="12" r="8.5" fill="#faf6ff"/><circle cx="16" cy="12" r="5.6" stroke-width="1"/></svg>
+    <div><h3 id="award-heading">Best Paper Award</h3><p>CRUSH-AI plans to recognize one or two outstanding workshop papers. The authors of each selected paper will receive a Best Paper Award certificate.</p></div>
+  </aside>
+</section>
+<section class="work-section" id="cfp"><h2>Call for Papers</h2><p>CRUSH-AI invites work on how hardware and software can improve resource utilization in heterogeneous AI systems, from multi-accelerator servers to datacenters.</p><p>We welcome research and position papers, work in progress, and industry experience reports, including studies of benchmarks, tools, and prototypes. Both archival and non-archival submissions receive the same double-blind review.</p></section>
+<section class="work-section" id="topics">
+  <div class="topics-heading">
+    <h2>Topics of Interest</h2>
+    <button id="toggle-topics" type="button" aria-controls="topics-v2-list" aria-expanded="false" hidden>Expand all</button>
+  </div>
+  <div id="topics-v2-list">
+    <details id="hardware-methods">
+      <summary><img src="assets/topics/hardware-methods.svg" width="108" height="76" alt=""><strong>Hardware methods:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Utilization-aware architectures and adaptive hardware resource control.</p>
+    </details>
+    <details id="software-methods">
+      <summary><img src="assets/topics/software-methods.svg" width="108" height="76" alt=""><strong>Software methods:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>How compilers, runtimes, operating systems, and schedulers coordinate AI execution.</p>
+    </details>
+    <details id="hardware-software">
+      <summary><img src="assets/topics/hardware-software.svg" width="108" height="76" alt=""><strong>Hardware-software co-design:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Cross-layer interfaces and feedback-driven optimization.</p>
+    </details>
+    <details id="resource-management">
+      <summary><img src="assets/topics/resource-management.svg" width="108" height="76" alt=""><strong>Heterogeneous resource management:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Resource pooling, partitioning, sharing, isolation, and virtualization.</p>
+    </details>
+    <details id="compute-utilization">
+      <summary><img src="assets/topics/compute-utilization.svg" width="108" height="76" alt=""><strong>Compute utilization:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Accelerator coordination, workload placement, and load balancing.</p>
+    </details>
+    <details id="memory-storage">
+      <summary><img src="assets/topics/memory-storage.svg" width="108" height="76" alt=""><strong>Memory and storage utilization:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Memory tiering, caching, coherence, pooling, and offloading.</p>
+    </details>
+    <details id="data-movement">
+      <summary><img src="assets/topics/data-movement.svg" width="108" height="76" alt=""><strong>Interconnect and data movement:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Topology-aware collectives, congestion management, and overlap between communication and computation.</p>
+    </details>
+    <details id="agent-driven">
+      <summary><img src="assets/topics/agent-driven.svg" width="108" height="76" alt=""><strong>Agent-driven resource management:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Adaptive placement, reorganization, caching, and migration of data across memory and storage tiers.</p>
+    </details>
+    <details id="measurement">
+      <summary><img src="assets/topics/measurement.svg" width="108" height="76" alt=""><strong>Measurement and analysis:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Goodput measurement, profiling, telemetry, tracing, and bottleneck attribution.</p>
+    </details>
+    <details id="workloads">
+      <summary><img src="assets/topics/workloads.svg" width="108" height="76" alt=""><strong>AI workloads and evaluation:</strong><span class="topic-disclosure" aria-hidden="true"></span></summary>
+      <p>Benchmarks, production traces, simulators, and testbeds for evaluating heterogeneous AI systems.</p>
+    </details>
+  </div>
+</section>
+<section class="work-section" id="important-dates">
+  <h2>Important Dates and Submission</h2>
+  <div class="dates-layout">
+    <dl class="date-list">
+      <div><dt>Paper submission deadline</dt><dd><time datetime="2027-01-29T23:59:00-12:00">January 29, 2027 (<abbr title="Anywhere on Earth" style="text-decoration:none">AoE</abbr>)</time></dd></div>
+      <div><dt>Author notification</dt><dd><time datetime="2027-03-05T23:59:00-12:00">March 5, 2027 (<abbr title="Anywhere on Earth" style="text-decoration:none">AoE</abbr>)</time></dd></div>
+      <div><dt>Camera-ready deadline</dt><dd><time datetime="2027-04-02T23:59:00-12:00">April 2, 2027 (<abbr title="Anywhere on Earth" style="text-decoration:none">AoE</abbr>)</time></dd></div>
+      <div><dt>Workshop date</dt><dd><time datetime="2027-04-11">April 11, 2027</time> <span class="date-part">or <time datetime="2027-04-12">April 12, 2027</time></span></dd></div>
+    </dl>
+    <div id="submission-portal" tabindex="-1">
+      <h3>Submission</h3>
+      <p id="hotcrp-status">The CRUSH-AI 2027 HotCRP submission portal will open soon.</p>
+      <a class="button primary" href="#submission">View Submission Guidelines</a>
+    </div>
+  </div>
+</section>
+<section class="work-section author-guide" id="submission" aria-labelledby="submission-title">
+  <h2 id="submission-title">Submission Guidelines</h2>
+  <ul class="submission-list">
+    <li><strong>Contributions:</strong> We welcome original research papers, work-in-progress contributions, position and vision papers, experimental studies, and industry case studies.</li>
+    <li><strong>Length:</strong> 4-6 pages, including figures and tables, excluding references.</li>
+    <li><strong>Format:</strong> All manuscripts must be written in English and use the double-column <a href="https://www.acm.org/publications/proceedings-template">ACM conference style</a> (<em>sigconf</em>).</li>
+    <li><strong>Review process:</strong> Double-blind peer review. Submit an anonymized PDF via <a href="https://hotcrp.com/" target="_blank" rel="noopener noreferrer">HotCRP</a>.</li>
+    <li><strong>Presentation:</strong> At least one author of each accepted paper must register and present in person. Presentation slots will be confirmed upon completion of all applicable registration and publication requirements.</li>
+    <li><strong>Note:</strong> All submissions must comply with the applicable <a href="https://www.acm.org/publications/policies">ACM Publications Policies</a>. Workshop registration fees apply to both options.</li>
+    <li id="proceedings"><strong>Publication Options:</strong> Both publication options follow the same submission guidelines and review process.</li>
+  </ul>
+  <div class="publication-options">
+    <article id="archival">
+      <h3>Archival Publication</h3>
+      <p>Accepted papers will be included in the CRUSH-AI workshop proceedings unless the authors opt out. Subject to ACM approval, the proceedings will be published in the ACM Digital Library after the workshop.</p>
+      <p>Papers must be unpublished and must not be under review elsewhere.</p>
+      <p id="acm-notes">Eligible corresponding authors at <a href="https://libraries.acm.org/acmopen/open-participants">ACM Open participating institutions</a> pay no article processing charge (APC). Otherwise, <a href="https://authors.acm.org/open-access/initiatives-services-authors-site#2027-Subsidized-APC-Pricing">publication fees</a> may apply. Check whether you qualify for <a href="https://www.acm.org/publications/policies/policy-on-geographic-apc-waivers-and-discounts">waivers or discounts</a>.</p>
+    </article>
+    <article id="non-archival">
+      <h3>Non-Archival Presentation</h3>
+      <p>Authors may opt out of archival publication to preserve future publication opportunities or avoid publication costs.</p>
+      <p>Accepted papers will be made available exclusively on the workshop website with the authors’ consent. No publication fee applies.</p>
+      <p class="opt-out"><strong>To opt out, please <a href="mailto:crush.ai.asplos@gmail.com" style="color:#0756bf">email the organizers</a> immediately after submitting your manuscript.</strong></p>
+    </article>
+  </div>
+</section>
+<section class="work-section" id="program">
+  <h2 id="speakers">Workshop Schedule and Speakers</h2>
+  <p>Coming soon</p>
+</section>
+<section class="work-section" id="program-committee"><h2>Program Committee</h2><ul class="committee-names">
+  <li>Mohammad Alian</li>
+  <li>Chloe Alverti</li>
+  <li>Ashkan Asgharzadeh</li>
+  <li>Sarbartha Banerjee</li>
+  <li>Stefano Corda</li>
+  <li>Sina Darabi</li>
+  <li>Akram Sadat Hosseini</li>
+  <li>João Paulo Cardoso de Lima</li>
+  <li>Mohammad Loni</li>
+  <li>Luo Mai</li>
+  <li>Daniele Passaretti</li>
+  <li>Julián Pavón Rivera</li>
+  <li>Stratos Psomadakis</li>
+  <li>Nezam Rohbani</li>
+  <li>Mohammad Kazem Taram</li>
+  <li>Seunghyun Yoo</li>
+</ul></section>
+<section class="work-section" id="organizers"><h2>Organizers</h2><div class="organizer-grid">
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><img class="organizer-portrait" src="assets/organizers/sajjad-tamimi.webp" width="64" height="64" alt="" loading="lazy"><span class="organizer-name">Sajjad Tamimi</span><span class="organizer-affiliation">Huawei Munich Research Center, Germany</span></summary>
+    <div class="organizer-bio"><p>Sajjad Tamimi is a senior researcher at Huawei, where he works on AI hardware and accelerators, computer architecture, memory systems and data movement, and hardware–software co-design. Before joining Huawei, he was a postdoctoral researcher at TU Darmstadt, Germany, working on data-intensive systems, PCIe/CXL/CCIX interconnects, smart storage, and FPGA-based acceleration. He received his doctorate with highest distinction (summa cum laude) from TU Darmstadt in 2025. His publications have appeared in IEEE and ACM journals and conference proceedings, two of which have received HiPEAC Paper Awards. He co-organized RAISE-Arch at MICRO 2026 and is co-organizing APEX-AI at HiPEAC 2027.</p></div>
+  </details>
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><img class="organizer-portrait" src="assets/organizers/dimitris-gizopoulos.webp" width="64" height="64" alt="" loading="lazy"><span class="organizer-name">Dimitris Gizopoulos</span><span class="organizer-affiliation">National and Kapodistrian University of Athens, Greece</span></summary>
+    <div class="organizer-bio"><p>Dimitris Gizopoulos is a full Professor in the Department of Informatics and Telecommunications, where he leads the Computer Architecture Laboratory. His research focuses on the dependability, energy efficiency, and performance of CPUs, GPUs, and AI accelerators, including fault tolerance and design validation. He is an IEEE Fellow and an ACM Distinguished Member. He served as General Chair of MICRO 2020, MICRO 2021, and MICRO 2026, and has held editorial roles with IEEE Transactions on Computers and ACM Computing Surveys.</p></div>
+  </details>
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><img class="organizer-portrait" src="assets/organizers/behzad-salami.webp" width="64" height="64" alt="" loading="lazy"><span class="organizer-name">Behzad Salami</span><span class="organizer-affiliation">Barcelona Supercomputing Center, Spain</span></summary>
+    <div class="organizer-bio"><p>Behzad Salami is leading the FPGA Technologies group of Barcelona Supercomputing Center (BSC). He received his Ph.D. (with honors) from UPC, 2018 followed by a three-years post-doc, and additional experiences with academia and industry. His research interests are reconfigurable computing, approximate computing, and novel micro-architecture systems. He has received multiple awards and recognitions for his research activities and published in several tier-1 venues like MICRO and DSN. He has contributed into multiple EU and national projects like AXLE, LEGaTO, Tetramax, BZL, DARE and currently leading R&amp;D activities to build an open-source hardware/software FPGA based platform for emulating RISC-V architectures and accelerating the chip design flow.</p></div>
+  </details>
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><img class="organizer-portrait" src="assets/organizers/fangxin-liu.webp" width="64" height="64" alt="" loading="lazy"><span class="organizer-name">Fangxin Liu</span><span class="organizer-affiliation">Shanghai Jiao Tong University, China</span></summary>
+    <div class="organizer-bio"><p>Fangxin Liu is an Assistant Professor in the School of Computer Science and a Research Fellow at the Shanghai Qi Zhi Institute. His research focuses on hardware–software co-design for efficient AI systems, particularly large language model inference and compute-in-memory architectures. His work includes KV-cache compression and management, and scheduling concurrent execution on CPUs and processing-in-memory hardware. He has co-authored 20+ papers across ISCA, MICRO, HPCA, and ASPLOS. His co-authored papers received a Best Paper Award at DATE 2022 and a Systems Theme Outstanding Paper Award at ACM Multimedia 2025. He was inducted into the MICRO Hall of Fame in 2026.</p></div>
+  </details>
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><span class="organizer-portrait organizer-initials" aria-hidden="true">BH</span><span class="organizer-name">Brian Hirano</span><span class="organizer-affiliation">AheadComputing, USA</span></summary>
+    <div class="organizer-bio"><p>Brian Hirano is a Senior Principal Software Engineer at AheadComputing. He has more than 35 years of experience in senior hardware and software roles at Oracle, Micron, and startups focused on hardware-software co-design. He previously served as Vice President of Business Development at XCENA, a South Korean company that develops CXL devices.</p><p>Brian has contributed to working groups at the Open Compute Project, MLCommons, and the CXL Consortium. He has served on committees for MICRO and IEEE Micro Top Picks and was a guest co-editor of IEEE Micro’s special issue on Data-Centric Computing. His interests include high-performance database systems, scale-up and scale-out architectures, heterogeneous computing, and workload characterization.</p></div>
+  </details>
+  <details class="organizer-profile" name="organizer-bio">
+    <summary><img class="organizer-portrait" src="assets/organizers/zheng-li.webp" width="64" height="64" alt="" loading="lazy"><span class="organizer-name">Zheng Li</span><span class="organizer-affiliation">Huawei Europe Research Institute, France</span></summary>
+    <div class="organizer-bio"><p>Zheng Li is a senior R&amp;D and innovation leader with 20 years of international experience in computing architecture, AI, industrial software, and strategic research management. He received his PhD from INRIA, where his research focused on processor architecture and parallel programming models. He later held senior research positions at INRIA and IRT SystemX, contributing to multicore processor architecture and safety-critical real-time systems. Since 2017, Dr. Li has been with Huawei’s European Research Institute, where he leads innovation and academic development and supports strategic collaboration with leading research communities.</p></div>
+  </details>
+</div></section>
+<section class="work-section" id="contact">
+  <h2>Contact</h2>
+  <p>For questions about CRUSH-AI, email the organizers at <a href="mailto:crush.ai.asplos@gmail.com" style="color:#0756bf; font-weight:700; overflow-wrap:anywhere">crush.ai.asplos@gmail.com</a>.</p>
+</section>
+</div></main><footer><div class="shell footer-layout"><div><a class="brand" href="./index.html" aria-label="CRUSH-AI home"><img src="assets/crush-ai-mark.webp" alt="" width="50" height="42"><span>CRUSH<span class="brand-suffix">-AI</span></span></a><p>Workshop at ASPLOS 2027</p></div><div class="footer-links"><a href="https://www.asplos-conference.org/asplos2027/">ASPLOS 2027</a><a href="https://www.asplos-conference.org/asplos2027/workshops-and-tutorials/">Workshops and tutorials</a></div></div></footer></body></html>

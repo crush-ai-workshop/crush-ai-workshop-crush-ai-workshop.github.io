@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <pattern id="square-cells" width="80" height="80" patternUnits="userSpaceOnUse" fill="white">
+      <path opacity=".32" d="M16 0h1v80h-1z M32 0h1v80h-1z M48 0h1v80h-1z M64 0h1v80h-1z
+                             M0 16h80v1H0z M0 32h80v1H0z M0 48h80v1H0z M0 64h80v1H0z"/>
+      <path opacity=".64" d="M0 0h80v1H1v79H0z"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#square-cells)"/>
+  <svg width="100%" height="100%" viewBox="0 0 720 240" preserveAspectRatio="none">
+    <style>path { vector-effect: non-scaling-stroke; }</style>
+    <g fill="none" stroke="white" stroke-width="1.25">
+      <path d="M0 26H174V0 M84 26V56H266 M0 171H96V240 M96 202H266"/>
+      <path d="M266 0V240 M266 84H414V0 M414 42H539 M266 151H468V211H720 M356 151V240"/>
+      <path d="M539 0V125H468V151 M568 125H720 M539 102H624V29H720 M624 73H720 M668 73V125"/>
+      <path d="M356 179H413V211H468 M568 125V211 M630 161H720 M630 161V211 M606 211V240"/>
+    </g>
+    <g fill="none" stroke="white" stroke-opacity=".55" stroke-width="1">
+      <path d="M0 210H53V240 M190 26H247V56 M266 41H312V84 M313 151V124H388V84 M413 184H443V151"/>
+      <path d="M422 8H528V34H422Z M582 0V74H612V0 M582 26H612 M582 50H612"/>
+      <path d="M480 139H552V193H480Z M489 146V186 M499 146V186 M509 146V186 M519 146V186 M529 146V186 M539 146V186"/>
+      <path d="M650 170H708V201H650Z M665 211V240"/>
+    </g>
+  </svg>
+</svg>

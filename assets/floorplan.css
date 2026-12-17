@@ -1,0 +1,18 @@
+@media screen {
+  [data-grid-style="asymmetric"] {
+    --grid-lines: url("asymmetric-floorplan.svg");
+    --grid-repeat: 100% 100%;
+    --grid-ink: linear-gradient(90deg, #70538942, #6d518b55 48%, #f6e8ff80 84%);
+  }
+  .conference-hero[data-grid-style]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--grid-ink, linear-gradient(90deg, #63457f55, #70518c44 46%, #f4e3ff70 82%));
+    mask-image: var(--grid-lines);
+    mask-size: var(--grid-repeat);
+    mask-position: center;
+    mask-repeat: repeat;
+  }
+}

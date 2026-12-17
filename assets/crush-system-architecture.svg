@@ -1,0 +1,498 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="drawing-title drawing-desc" viewBox="0 0 1500 450" width="1500" height="450" role="img">
+  <title id="drawing-title">Heterogeneous hardware for AI agents</title>
+  <desc id="drawing-desc">An agent runtime dispatches tools and observes system telemetry. A host CPU, a systolic NPU, a network DPU and a parallel GPU share an interconnect with DDR, HBM and NVMe state storage. The NPU has an on-chip SRAM, the DPU handles packet queues and RDMA, and HBM stores model weights and the attention KV cache.</desc>
+  <style>
+.line,.fine,.silicon,.trace,.light {fill:none;stroke-linejoin:round;stroke-linecap:round}
+.line {stroke:#67528d;stroke-width:1.55}
+.fine {stroke:#806d9d;stroke-width:1.05}
+.trace {stroke:#736092;stroke-width:1.25}
+.light {stroke:#927fa9;stroke-width:.9}
+.silicon {fill:#8169ad;fill-opacity:.048;stroke:#67528d;stroke-width:1.5}
+.tint {fill:#8169ad;fill-opacity:.085}
+.node {fill:#806a9d;stroke:none}
+text {fill:#61517e;stroke:none;font:14px 'DejaVu Sans Mono',monospace;letter-spacing:1.2px}
+
+.module{font-weight:bold;font-size:16px;letter-spacing:1.55px}
+.chip-caption{font-size:7.5px;letter-spacing:.8px;font-weight:bold}
+.callout text{font-size:14px;letter-spacing:.65px}
+.callout .key{font-size:16px;font-weight:bold;letter-spacing:1.2px}
+.probe{fill:none;stroke:#806d9d;stroke-width:1;stroke-dasharray:2 4}
+.silicon {filter:url(#module-cast-shadow)}
+/* Tint the entire drawing, including the memory layers and their interconnects. */
+#royal:target ~ :is(g, use, text, circle) {filter:brightness(.28) saturate(1.8)}
+</style>
+  <defs>
+    <filter id="module-cast-shadow" x="-14%" y="-85%" width="136%" height="385%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="gamma" amplitude="1" exponent=".26" offset="0"/>
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="4"/>
+      <feOffset dx="1.5" dy="6" result="soft-offset"/>
+      <feFlood flood-color="#4f326e" flood-opacity=".74"/>
+      <feComposite in2="soft-offset" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="switch">
+      <rect x="0" y="0" width="33" height="20" rx="2" class="line tint"/>
+      <path d="M5 6h6l9 8h8M5 14h6l9-8h8" class="fine"/>
+    </g>
+    <g id="core">
+      <rect x="0" y="0" width="30" height="27" rx="1" class="fine tint"/>
+      <rect x="4" y="4" width="11" height="17" class="light"/>
+      <path d="M19 4h7v7h-7zM19 15h7m-7 4h7m-7 4h7" class="light"/>
+    </g>
+    <g id="dram">
+      <rect x="0" y="0" width="23" height="20" rx="1" class="fine tint"/>
+      <path d="M4 5h15m-15 4h15m-15 4h15" class="light"/>
+    </g>
+    <g id="device-package">
+      <path d="M20 0v-4m0 110v4 M28 0v-4m0 110v4 M36 0v-4m0 110v4 M44 0v-4m0 110v4 M52 0v-4m0 110v4 M60 0v-4m0 110v4 M68 0v-4m0 110v4 M76 0v-4m0 110v4 M84 0v-4m0 110v4 M92 0v-4m0 110v4 M100 0v-4m0 110v4 M108 0v-4m0 110v4 M116 0v-4m0 110v4 M124 0v-4m0 110v4 M132 0v-4m0 110v4 M140 0v-4m0 110v4 M148 0v-4m0 110v4 M156 0v-4m0 110v4 M164 0v-4m0 110v4 M172 0v-4m0 110v4 M180 0v-4m0 110v4 M188 0v-4m0 110v4 M196 0v-4m0 110v4 M204 0v-4m0 110v4 M212 0v-4m0 110v4 M0 13h-4m234 0h4 M0 21h-4m234 0h4 M0 29h-4m234 0h4 M0 37h-4m234 0h4 M0 45h-4m234 0h4 M0 53h-4m234 0h4 M0 61h-4m234 0h4 M0 69h-4m234 0h4 M0 77h-4m234 0h4 M0 85h-4m234 0h4 M0 93h-4m234 0h4" class="fine"/>
+      <path d="M7 0h223v99l-7 7H0V7Z" class="silicon"/>
+      <path d="M11 7h212v88l-4 4H7V11Z" class="fine"/>
+    </g>
+    <g id="systolic-npu">
+      <use href="#device-package" x="0" y="0"/>
+      <rect x="15" y="12" width="148" height="83" class="fine" rx="2"/>
+      <rect x="31" y="16" width="124" height="8" class="fine tint" rx="1"/>
+      <path d="M36 17v6" class="light"/>
+      <path d="M48 17v6" class="light"/>
+      <path d="M60 17v6" class="light"/>
+      <path d="M72 17v6" class="light"/>
+      <path d="M84 17v6" class="light"/>
+      <path d="M96 17v6" class="light"/>
+      <path d="M108 17v6" class="light"/>
+      <path d="M120 17v6" class="light"/>
+      <path d="M132 17v6" class="light"/>
+      <path d="M144 17v6" class="light"/>
+      <rect x="19" y="30" width="7" height="56" class="fine tint" rx="1"/>
+      <path d="M20 35h5" class="light"/>
+      <path d="M20 46h5" class="light"/>
+      <path d="M20 57h5" class="light"/>
+      <path d="M20 68h5" class="light"/>
+      <path d="M20 79h5" class="light"/>
+      <path d="M26 37H153" class="light"/>
+      <path d="M26 52H153" class="light"/>
+      <path d="M26 67H153" class="light"/>
+      <path d="M26 82H153" class="light"/>
+      <path d="M37.5 24V91" class="light"/>
+      <path d="M55.5 24V91" class="light"/>
+      <path d="M73.5 24V91" class="light"/>
+      <path d="M91.5 24V91" class="light"/>
+      <path d="M109.5 24V91" class="light"/>
+      <path d="M127.5 24V91" class="light"/>
+      <path d="M145.5 24V91" class="light"/>
+      <use href="#mac-cell" x="33" y="32"/>
+      <use href="#mac-cell" x="33" y="47"/>
+      <use href="#mac-cell" x="33" y="62"/>
+      <use href="#mac-cell" x="33" y="77"/>
+      <use href="#mac-cell" x="51" y="32"/>
+      <use href="#mac-cell" x="51" y="47"/>
+      <use href="#mac-cell" x="51" y="62"/>
+      <use href="#mac-cell" x="51" y="77"/>
+      <use href="#mac-cell" x="69" y="32"/>
+      <use href="#mac-cell" x="69" y="47"/>
+      <use href="#mac-cell" x="69" y="62"/>
+      <use href="#mac-cell" x="69" y="77"/>
+      <use href="#mac-cell" x="87" y="32"/>
+      <use href="#mac-cell" x="87" y="47"/>
+      <use href="#mac-cell" x="87" y="62"/>
+      <use href="#mac-cell" x="87" y="77"/>
+      <use href="#mac-cell" x="105" y="32"/>
+      <use href="#mac-cell" x="105" y="47"/>
+      <use href="#mac-cell" x="105" y="62"/>
+      <use href="#mac-cell" x="105" y="77"/>
+      <use href="#mac-cell" x="123" y="32"/>
+      <use href="#mac-cell" x="123" y="47"/>
+      <use href="#mac-cell" x="123" y="62"/>
+      <use href="#mac-cell" x="123" y="77"/>
+      <use href="#mac-cell" x="141" y="32"/>
+      <use href="#mac-cell" x="141" y="47"/>
+      <use href="#mac-cell" x="141" y="62"/>
+      <use href="#mac-cell" x="141" y="77"/>
+      <rect x="173" y="12" width="43" height="83" class="fine tint" rx="2"/>
+      <text x="194.5" y="23" class="chip-caption" text-anchor="middle">SRAM</text>
+      <rect x="178" y="28" width="33" height="10" class="fine"/>
+      <path d="M189 28v10m11-10v10" class="light"/>
+      <rect x="178" y="43" width="33" height="10" class="fine"/>
+      <path d="M189 43v10m11-10v10" class="light"/>
+      <rect x="178" y="58" width="33" height="10" class="fine"/>
+      <path d="M189 58v10m11-10v10" class="light"/>
+      <rect x="178" y="73" width="33" height="10" class="fine"/>
+      <path d="M189 73v10m11-10v10" class="light"/>
+      <path d="M163 33h10" class="fine"/>
+      <path d="M163 48h10" class="fine"/>
+      <path d="M163 63h10" class="fine"/>
+      <path d="M163 78h10" class="fine"/>
+    </g>
+    <g id="mac-cell">
+      <rect x="0" y="0" width="9" height="10" class="fine tint" rx="0.7"/>
+      <path d="M2.2 7.5L6.7 2.8" class="light"/>
+    </g>
+    <g id="network-dpu">
+      <use href="#device-package" x="0" y="0"/>
+      <path d="M13 22h4v-4h18v4h5v25H13Z" class="line tint"/>
+      <path d="M19 21v6" class="light"/>
+      <path d="M23 21v6" class="light"/>
+      <path d="M27 21v6" class="light"/>
+      <path d="M31 21v6" class="light"/>
+      <path d="M35 21v6" class="light"/>
+      <path d="M40 35h10" class="trace"/>
+      <path d="M13 62h4v-4h18v4h5v25H13Z" class="line tint"/>
+      <path d="M19 61v6" class="light"/>
+      <path d="M23 61v6" class="light"/>
+      <path d="M27 61v6" class="light"/>
+      <path d="M31 61v6" class="light"/>
+      <path d="M35 61v6" class="light"/>
+      <path d="M40 75h10" class="trace"/>
+      <rect x="50" y="14" width="68" height="77" class="fine" rx="2"/>
+      <rect x="56" y="22" width="55" height="9" class="fine"/>
+      <rect x="58" y="24" width="7" height="5" class="light tint"/>
+      <rect x="68" y="24" width="7" height="5" class="light tint"/>
+      <rect x="78" y="24" width="7" height="5" class="light tint"/>
+      <rect x="88" y="24" width="7" height="5" class="light tint"/>
+      <path d="M112 26.5h16" class="light"/>
+      <rect x="56" y="38" width="55" height="9" class="fine"/>
+      <rect x="58" y="40" width="7" height="5" class="light tint"/>
+      <rect x="68" y="40" width="7" height="5" class="light tint"/>
+      <rect x="78" y="40" width="7" height="5" class="light tint"/>
+      <rect x="88" y="40" width="7" height="5" class="light tint"/>
+      <path d="M112 42.5h16" class="light"/>
+      <rect x="56" y="54" width="55" height="9" class="fine"/>
+      <rect x="58" y="56" width="7" height="5" class="light tint"/>
+      <rect x="68" y="56" width="7" height="5" class="light tint"/>
+      <rect x="78" y="56" width="7" height="5" class="light tint"/>
+      <rect x="88" y="56" width="7" height="5" class="light tint"/>
+      <path d="M112 58.5h16" class="light"/>
+      <rect x="56" y="70" width="55" height="9" class="fine"/>
+      <rect x="58" y="72" width="7" height="5" class="light tint"/>
+      <rect x="68" y="72" width="7" height="5" class="light tint"/>
+      <rect x="78" y="72" width="7" height="5" class="light tint"/>
+      <rect x="88" y="72" width="7" height="5" class="light tint"/>
+      <path d="M112 74.5h16" class="light"/>
+      <path d="M128 24l12 8v41l-12 8z" class="line tint"/>
+      <path d="M140 51h9V32h9m-9 19v21h9" class="fine"/>
+      <rect x="156" y="15" width="58" height="77" class="fine" rx="2"/>
+      <text x="185" y="26" class="chip-caption" text-anchor="middle">DMA</text>
+      <rect x="162" y="32" width="45" height="13" class="fine tint" rx="1"/>
+      <path d="M168 38.5h25m-3-3 3 3-3 3m7-6v6" class="light"/>
+      <rect x="162" y="50" width="45" height="13" class="fine tint" rx="1"/>
+      <path d="M168 56.5h25m-3-3 3 3-3 3m7-6v6" class="light"/>
+      <rect x="162" y="68" width="45" height="13" class="fine tint" rx="1"/>
+      <path d="M168 74.5h25m-3-3 3 3-3 3m7-6v6" class="light"/>
+    </g>
+    <g id="parallel-gpu">
+      <use href="#device-package" x="0" y="0"/>
+      <use href="#gpu-cluster" x="24" y="16"/>
+      <use href="#gpu-cluster" x="24" y="57"/>
+      <use href="#gpu-cluster" x="122" y="16"/>
+      <use href="#gpu-cluster" x="122" y="57"/>
+      <path d="M113 12v82m4-82v82" class="fine"/>
+      <path d="M107 24h15" class="light"/>
+      <path d="M107 35h15" class="light"/>
+      <path d="M107 66h15" class="light"/>
+      <path d="M107 77h15" class="light"/>
+    </g>
+    <g id="gpu-cluster">
+      <rect x="0" y="0" width="83" height="32" class="fine tint" rx="1"/>
+      <rect x="4" y="4" width="12" height="24" class="fine" rx="1"/>
+      <path d="M7 10h6m-6 6h6m-6 6h6M16 16h6" class="light"/>
+      <rect x="22" y="5" width="4" height="22" class="fine"/>
+      <rect x="29" y="5" width="4" height="22" class="fine"/>
+      <rect x="36" y="5" width="4" height="22" class="fine"/>
+      <rect x="43" y="5" width="4" height="22" class="fine"/>
+      <rect x="50" y="5" width="4" height="22" class="fine"/>
+      <rect x="57" y="5" width="4" height="22" class="fine"/>
+      <rect x="64" y="5" width="4" height="22" class="fine"/>
+      <rect x="71" y="5" width="4" height="22" class="fine"/>
+    </g>
+  </defs>
+  <view id="royal" viewBox="0 0 1500 450"/>
+  <g class="trace">
+    <path d="M1410 287 H1447 V49 H1103"/>
+    <path d="M1415 292 H1452 V54 H1103"/>
+    <path d="M327 89 V109 H1221 V149"/>
+    <path d="M737 109 V149"/>
+    <path d="M914 109 V149"/>
+    <path d="M327 109 V149"/>
+    <path d="M332 89 V114 H1226 V149"/>
+    <path d="M742 114 V149"/>
+    <path d="M919 114 V149"/>
+    <path d="M332 114 V149"/>
+    <path d="M935 88 V99 H753 V146" stroke-dasharray="4 5" class="light"/>
+    <path d="M315 252 V270 H327 V286"/>
+    <path d="M320 252 V275 H332 V286"/>
+    <path d="M325 252 V280 H337 V286"/>
+    <path d="M639 252 V270 H651 V286"/>
+    <path d="M644 252 V275 H656 V286"/>
+    <path d="M649 252 V280 H661 V286"/>
+    <path d="M917 252 V270 H929 V286"/>
+    <path d="M922 252 V275 H934 V286"/>
+    <path d="M927 252 V280 H939 V286"/>
+    <path d="M1195 252 V270 H1207 V286"/>
+    <path d="M1200 252 V275 H1212 V286"/>
+    <path d="M1205 252 V280 H1217 V286"/>
+    <path d="M-12 289H173"/>
+    <path d="M206 289H320"/>
+    <path d="M353 289H644"/>
+    <path d="M677 289H922"/>
+    <path d="M955 289H1200"/>
+    <path d="M1233 289H1379"/>
+    <path d="M1412 289H1506"/>
+    <path d="M-12 295H173"/>
+    <path d="M206 295H320"/>
+    <path d="M353 295H644"/>
+    <path d="M677 295H922"/>
+    <path d="M955 295H1200"/>
+    <path d="M1233 295H1379"/>
+    <path d="M1412 295H1506"/>
+    <path d="M-12 301H173"/>
+    <path d="M206 301H320"/>
+    <path d="M353 301H644"/>
+    <path d="M677 301H922"/>
+    <path d="M955 301H1200"/>
+    <path d="M1233 301H1379"/>
+    <path d="M1412 301H1506"/>
+    <path d="M337 305 V321 H320 V355"/>
+    <path d="M342 305 V326 H325 V355"/>
+    <path d="M347 305 V331 H330 V355"/>
+    <path d="M660 305 V321 H740 V355"/>
+    <path d="M665 305 V326 H745 V355"/>
+    <path d="M670 305 V331 H750 V355"/>
+    <path d="M938 305 V321 H1025 V355"/>
+    <path d="M943 305 V326 H1030 V355"/>
+    <path d="M948 305 V331 H1035 V355"/>
+    <path d="M1216 305 V321 H1325 V355"/>
+    <path d="M1221 305 V326 H1330 V355"/>
+    <path d="M1226 305 V331 H1335 V355"/>
+    <path d="M476 46H544" class="trace"/>
+    <path d="M476 51H544" class="trace"/>
+    <path d="M766 55H808" class="trace"/>
+    <path d="M766 60H808" class="trace"/>
+    <path d="M686 77V109" class="trace"/>
+    <path d="M691 77V114" class="trace"/>
+    <path d="M1121 45l-6 4 6 4M785 51l-6 4 6 4" class="fine"/>
+  </g>
+  <use class="hardware" href="#switch" x="173" y="285"/>
+  <use class="hardware" href="#switch" x="320" y="285"/>
+  <use class="hardware" href="#switch" x="644" y="285"/>
+  <use class="hardware" href="#switch" x="922" y="285"/>
+  <use class="hardware" href="#switch" x="1200" y="285"/>
+  <use class="hardware" href="#switch" x="1379" y="285"/>
+  <g class="hardware">
+    <path d="M159 23h317v58l-8 8H151V31Z" class="silicon"/>
+    <rect x="160" y="32" width="93" height="48" rx="2" class="fine"/>
+    <rect x="166" y="38" width="27" height="6" rx="1" class="fine tint"/>
+    <path d="M196 41H204" class="light"/>
+    <rect x="166" y="50" width="19" height="6" rx="1" class="fine tint"/>
+    <path d="M188 53H204" class="light"/>
+    <rect x="166" y="62" width="32" height="6" rx="1" class="fine tint"/>
+    <path d="M201 65H204" class="light"/>
+    <path d="M205 40v28l11-6V46zM216 54h9m0-14v28m0-28h18m-18 14h18m-18 14h18" class="fine"/>
+    <text x="269" y="60">AGENT RUNTIME</text>
+    <path d="M269 70h52m5 0h14m6 0h8" class="light"/>
+    <path d="M816 23h287v57l-8 8H808V31Z" class="silicon"/>
+    <rect x="818" y="34" width="73" height="43" rx="2" class="fine"/>
+    <path d="M824 62h8v-9h9v12h10V42h10v13h10v-7h14" class="line"/>
+    <path d="M824 69h61" class="light"/>
+    <text x="905" y="60">TELEMETRY FEEDBACK</text>
+    <path d="M550 31H766V71l-6 6H544V37Z" class="silicon"/>
+    <path d="M557 54h10m0-14v28m0-28h14m-14 14h14m-14 14h14" class="fine"/>
+    <rect x="581" y="37" width="12" height="6" class="fine tint" rx="1"/>
+    <rect x="581" y="51" width="12" height="6" class="fine tint" rx="1"/>
+    <rect x="581" y="65" width="12" height="6" class="fine tint" rx="1"/>
+    <text x="606" y="59">TOOL DISPATCH</text>
+  </g>
+  <g class="hardware">
+    <text x="157" y="137">HOST CPU</text>
+    <path d="M174 149v-4m0 107v4 M182 149v-4m0 107v4 M190 149v-4m0 107v4 M198 149v-4m0 107v4 M206 149v-4m0 107v4 M214 149v-4m0 107v4 M222 149v-4m0 107v4 M230 149v-4m0 107v4 M238 149v-4m0 107v4 M246 149v-4m0 107v4 M254 149v-4m0 107v4 M262 149v-4m0 107v4 M270 149v-4m0 107v4 M278 149v-4m0 107v4 M286 149v-4m0 107v4 M294 149v-4m0 107v4 M302 149v-4m0 107v4 M310 149v-4m0 107v4 M318 149v-4m0 107v4 M326 149v-4m0 107v4 M334 149v-4m0 107v4 M342 149v-4m0 107v4 M350 149v-4m0 107v4 M358 149v-4m0 107v4 M366 149v-4m0 107v4 M374 149v-4m0 107v4 M382 149v-4m0 107v4 M390 149v-4m0 107v4 M398 149v-4m0 107v4 M406 149v-4m0 107v4 M414 149v-4m0 107v4 M422 149v-4m0 107v4 M154 162h-4m291 0h4 M154 170h-4m291 0h4 M154 178h-4m291 0h4 M154 186h-4m291 0h4 M154 194h-4m291 0h4 M154 202h-4m291 0h4 M154 210h-4m291 0h4 M154 218h-4m291 0h4 M154 226h-4m291 0h4 M154 234h-4m291 0h4 M154 242h-4m291 0h4" class="fine"/>
+    <path d="M161 149h280v96l-7 7H154V156Z" class="silicon"/>
+    <path d="M165 156h269v85l-4 4H161V160Z" class="fine"/>
+    <rect x="176" y="161" width="155" height="79" rx="2" class="line"/>
+    <use href="#core" x="182" y="168"/>
+    <use href="#core" x="182" y="207"/>
+    <use href="#core" x="220" y="168"/>
+    <use href="#core" x="220" y="207"/>
+    <use href="#core" x="258" y="168"/>
+    <use href="#core" x="258" y="207"/>
+    <use href="#core" x="296" y="168"/>
+    <use href="#core" x="296" y="207"/>
+    <path d="M177 200h154" class="fine"/>
+    <rect x="342" y="161" width="76" height="79" rx="1" class="fine"/>
+    <rect x="349" y="168" width="61" height="10" rx="1" class="fine tint"/>
+    <path d="M363 168v10" class="light"/>
+    <path d="M379 168v10" class="light"/>
+    <path d="M395 168v10" class="light"/>
+    <rect x="349" y="184" width="61" height="10" rx="1" class="fine tint"/>
+    <path d="M363 184v10" class="light"/>
+    <path d="M379 184v10" class="light"/>
+    <path d="M395 184v10" class="light"/>
+    <rect x="349" y="200" width="61" height="10" rx="1" class="fine tint"/>
+    <path d="M363 200v10" class="light"/>
+    <path d="M379 200v10" class="light"/>
+    <path d="M395 200v10" class="light"/>
+    <rect x="349" y="216" width="61" height="10" rx="1" class="fine tint"/>
+    <path d="M363 216v10" class="light"/>
+    <path d="M379 216v10" class="light"/>
+    <path d="M395 216v10" class="light"/>
+  </g>
+  <g class="hardware">
+    <text x="679" y="137" class="module">NPU</text>
+    <use href="#systolic-npu" x="540" y="147"/>
+    <text x="839" y="137" class="module">DPU</text>
+    <use href="#network-dpu" x="818" y="147"/>
+    <text x="1112" y="137" class="module">GPU</text>
+    <use href="#parallel-gpu" x="1096" y="147"/>
+  </g>
+  <g class="light">
+    <path d="M-10 170 H78 V191 H154"/>
+    <path d="M-10 175 H83 V196 H154"/>
+    <path d="M-10 180 H88 V201 H154"/>
+    <path d="M-10 185 H93 V206 H154"/>
+    <path d="M-10 403 H57 V357 H158"/>
+    <path d="M-10 408 H62 V362 H158"/>
+    <path d="M-10 413 H67 V367 H158"/>
+  </g>
+  <text class="hardware" x="399" y="280">INTERCONNECT FABRIC</text>
+  <g class="hardware">
+    <text x="158" y="345">HOST DDR</text>
+    <path d="M160 354H477V366H473V376H477V398H362V394H353V398H158V377H162V367H158V356Z" class="silicon"/>
+    <use href="#dram" x="173" y="362"/>
+    <use href="#dram" x="207" y="362"/>
+    <use href="#dram" x="241" y="362"/>
+    <use href="#dram" x="275" y="362"/>
+    <use href="#dram" x="309" y="362"/>
+    <use href="#dram" x="343" y="362"/>
+    <use href="#dram" x="377" y="362"/>
+    <use href="#dram" x="411" y="362"/>
+    <use href="#dram" x="445" y="362"/>
+    <path d="M166 389h301" class="fine"/>
+    <path d="M170 392v5" class="light"/>
+    <path d="M176 392v5" class="light"/>
+    <path d="M182 392v5" class="light"/>
+    <path d="M188 392v5" class="light"/>
+    <path d="M194 392v5" class="light"/>
+    <path d="M200 392v5" class="light"/>
+    <path d="M206 392v5" class="light"/>
+    <path d="M212 392v5" class="light"/>
+    <path d="M218 392v5" class="light"/>
+    <path d="M224 392v5" class="light"/>
+    <path d="M230 392v5" class="light"/>
+    <path d="M236 392v5" class="light"/>
+    <path d="M242 392v5" class="light"/>
+    <path d="M248 392v5" class="light"/>
+    <path d="M254 392v5" class="light"/>
+    <path d="M260 392v5" class="light"/>
+    <path d="M266 392v5" class="light"/>
+    <path d="M272 392v5" class="light"/>
+    <path d="M278 392v5" class="light"/>
+    <path d="M284 392v5" class="light"/>
+    <path d="M290 392v5" class="light"/>
+    <path d="M296 392v5" class="light"/>
+    <path d="M302 392v5" class="light"/>
+    <path d="M308 392v5" class="light"/>
+    <path d="M314 392v5" class="light"/>
+    <path d="M320 392v5" class="light"/>
+    <path d="M326 392v5" class="light"/>
+    <path d="M332 392v5" class="light"/>
+    <path d="M338 392v5" class="light"/>
+    <path d="M344 392v5" class="light"/>
+    <path d="M350 392v5" class="light"/>
+    <path d="M365 392v5" class="light"/>
+    <path d="M371 392v5" class="light"/>
+    <path d="M377 392v5" class="light"/>
+    <path d="M383 392v5" class="light"/>
+    <path d="M389 392v5" class="light"/>
+    <path d="M395 392v5" class="light"/>
+    <path d="M401 392v5" class="light"/>
+    <path d="M407 392v5" class="light"/>
+    <path d="M413 392v5" class="light"/>
+    <path d="M419 392v5" class="light"/>
+    <path d="M425 392v5" class="light"/>
+    <path d="M431 392v5" class="light"/>
+    <path d="M437 392v5" class="light"/>
+    <path d="M443 392v5" class="light"/>
+    <path d="M449 392v5" class="light"/>
+    <path d="M455 392v5" class="light"/>
+    <path d="M461 392v5" class="light"/>
+  </g>
+  <g class="hardware">
+    <text x="592" y="345">HBM / WEIGHTS</text>
+    <path d="M590 388v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M590 381v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M590 374v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M590 367v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M590 360l9-5h145l9 5-9 5H600Z" class="silicon"/>
+    <path d="M590 360v8l10 5h144l9-5v-8" class="line"/>
+    <path d="M611 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M623 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M635 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M647 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M659 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M671 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M683 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M695 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M707 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M719 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M731 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M614 358h110" class="light"/>
+    <path d="M874 388v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M874 381v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M874 374v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M874 367v8l10 5h144l9-5v-8" class="fine"/>
+    <path d="M874 360l9-5h145l9 5-9 5H884Z" class="silicon"/>
+    <path d="M874 360v8l10 5h144l9-5v-8" class="line"/>
+    <path d="M895 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M907 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M919 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M931 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M943 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M955 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M967 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M979 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M991 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M1003 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M1015 369v4m0 4v3m0 4v3m0 4v3" class="light"/>
+    <path d="M898 358h110" class="light"/>
+    <text x="873" y="345">HBM / KV CACHE</text>
+  </g>
+  <g class="hardware">
+    <text x="1138" y="345">NVMe STATE STORAGE</text>
+    <path d="M1140 356H1343L1349 362V369H1366V379H1359V383H1366V391H1349V398L1343 404H1140L1135 399V361Z" class="silicon"/>
+    <circle cx="1146" cy="380" r="4" class="fine"/>
+    <rect x="1160" y="365" width="44" height="29" rx="2" class="fine tint"/>
+    <path d="M1166 372h32m-32 5h32" class="light"/>
+    <rect x="1211" y="365" width="44" height="29" rx="2" class="fine tint"/>
+    <path d="M1217 372h32m-32 5h32" class="light"/>
+    <rect x="1269" y="365" width="32" height="29" rx="2" class="fine tint"/>
+    <path d="M1275 372h20m-20 5h20" class="light"/>
+    <path d="M1301 372 H1314 V367 H1349" class="light"/>
+    <path d="M1301 376 H1317 V374 H1349" class="light"/>
+    <path d="M1301 380 H1320 V381 H1349" class="light"/>
+    <path d="M1301 384 H1323 V388 H1349" class="light"/>
+    <path d="M1354 371h11" class="fine"/>
+    <path d="M1354 375h11" class="fine"/>
+    <path d="M1354 385h11" class="fine"/>
+    <path d="M1354 389h11" class="fine"/>
+  </g>
+  <circle cx="737" cy="109" r="2" class="node"/>
+  <circle cx="914" cy="109" r="2" class="node"/>
+  <circle cx="327" cy="109" r="2" class="node"/>
+  <circle cx="1452" cy="295" r="2" class="node"/>
+  <g class="callout">
+    <path d="M768 250L786 268V423H762" class="probe"/>
+    <circle cx="768" cy="250" r="2" class="node"/>
+    <path d="M824 250L806 268V423H818" class="probe"/>
+    <circle cx="824" cy="250" r="2" class="node"/>
+    <path d="M1102 250L1082 268V423H1096" class="probe"/>
+    <circle cx="1102" cy="250" r="2" class="node"/>
+    <text x="543" y="431" class="key">NPU</text>
+    <text x="584" y="431">SYSTOLIC MAC ARRAY</text>
+    <text x="825" y="431" class="key">DPU</text>
+    <text x="866" y="431">PACKET I/O · RDMA</text>
+    <text x="1102" y="431" class="key">GPU</text>
+    <text x="1143" y="431">PARALLEL INFERENCE</text>
+  </g>
+</svg>
